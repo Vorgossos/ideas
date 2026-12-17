@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <title>The AI token market</title>
+  <meta name="description" content="Proprietary models handle an estimated 73% of global inference tokens. Five interactive slides explore whether their share is growing and where OpenCode fits.">
+  <link rel="canonical" href="https://vorgossos.github.io/ideas/token-market/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The AI token market">
+  <meta property="og:description" content="Proprietary models handle an estimated 73% of global inference tokens. Five interactive slides explore whether their share is growing and where OpenCode fits.">
+  <meta property="og:url" content="https://vorgossos.github.io/ideas/token-market/">
+  <meta property="og:image" content="https://vorgossos.github.io/ideas/token-market/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="December 2026 estimate of AI inference tokens. Proprietary models account for 73% and open-weight models for 27%.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The AI token market">
+  <meta name="twitter:description" content="Proprietary models handle an estimated 73% of global inference tokens. Five interactive slides explore whether their share is growing and where OpenCode fits.">
+  <meta name="twitter:image" content="https://vorgossos.github.io/ideas/token-market/preview.png">
+  <meta name="twitter:image:alt" content="December 2026 estimate of AI inference tokens. Proprietary models account for 73% and open-weight models for 27%.">
+  <link rel="icon" href="https://vorgossos.github.io/ideas/assets/mark.svg">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+
+<style>
+@font-face{font-family:SlideSans;src:local("Arial"),local("ArialMT"),local("Roboto"),local("Liberation Sans");font-weight:400;size-adjust:90%}
+@font-face{font-family:SlideSans;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Liberation Sans Bold");font-weight:700;size-adjust:90%}
+:root{--cafe:#483313;--blue:#153d4a;--teal:#4ca3b2;--ink:#080808;--ice:#e0f1f5;--mist:#f1f6f6;--line:#b7cacd;--paper:#fffffe;
+ --body:Calibri,SlideSans,"Segoe UI",Arial,sans-serif; --title:Garamond,"EB Garamond","Times New Roman",serif; --base:34px;--sub:44px;--margin:94px;--ease:cubic-bezier(.2,.72,.18,1)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#101e23;color:var(--ink);font-family:var(--body);font-size:var(--base);line-height:1.22;-webkit-font-smoothing:antialiased}
+body{overscroll-behavior:none}
+button,input{font:inherit}
+button{color:inherit;background:none;border:0;cursor:pointer;padding:0;line-height:1.1}
+button:disabled{opacity:.27;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--teal);outline-offset:5px}
+a{color:var(--blue);text-underline-offset:5px;text-decoration-thickness:1.6px}
+h1,h2,h3,p,figure{margin:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--scale,1)) translate(-50%,-50%);background:var(--paper);isolation:isolate}
+.slide{position:absolute;inset:0;background:var(--paper);display:none;contain:layout}
+.slide.active{display:block}
+h1{position:absolute;top:64px;left:var(--margin);right:var(--margin);font-family:var(--title);font-size:78px;line-height:1.07;font-weight:400;letter-spacing:-2.6px;text-wrap:balance}
+h1 strong{color:var(--blue);font-weight:700}
+h1 .brown{color:var(--cafe)}
+strong,b{font-weight:700}
+figure{position:absolute}
+svg{display:block;overflow:visible}
+svg text{font-family:var(--body);font-size:var(--base);fill:var(--ink);font-variant-numeric:tabular-nums}
+svg text.heading{font-weight:700;font-size:var(--sub);letter-spacing:-.8px}
+svg text.big{font-family:var(--title);letter-spacing:-5px;font-variant-numeric:lining-nums}
+svg text.n{font-size:var(--sub);font-weight:bold;letter-spacing:-1.2px}
+span.num{font-variant-numeric:tabular-nums}
+.side{position:absolute;width:610px;right:0;top:222px;bottom:126px;display:flex;flex-direction:column;justify-content:center;padding:58px 78px 60px 64px;border-radius:70px 0 0 70px;background:var(--ice);gap:56px}
+.side>div,.copy{display:flex;flex-direction:column;gap:12px}
+.side h2,.copy h2,.label{display:flex;gap:15px;align-items:center;font-size:var(--sub);font-weight:700;line-height:1.08;letter-spacing:-1.1px}
+.side p,.copy p{font-size:var(--base);line-height:1.28;text-wrap:pretty}
+.icon{height:45px;width:45px;flex:0 0 45px;display:inline-block;vertical-align:middle;stroke:var(--blue);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.foot{font-style:italic;position:absolute;bottom:45px;left:var(--margin);max-width:1180px;font-size:21px;line-height:1.16;letter-spacing:.06px}
+.foot .source{font-weight:bold}
+#nav{display:flex;align-items:center;gap:16px;position:absolute;bottom:29px;right:var(--margin);height:57px;z-index:5;font-size:25px;font-variant-numeric:tabular-nums}
+#nav .key{height:52px;width:52px;border:1.8px solid #9cb2b7;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.key .icon{height:30px;width:30px;flex:0 0 30px;stroke-width:1.9}
+#nav .key:hover:enabled,.close:hover,.try:hover{background:var(--ice)}
+#nav .detail{display:flex;align-items:center;gap:10px;font-weight:600;margin-right:15px;font-size:25px;text-decoration:underline;text-decoration-color:#789aa1;text-underline-offset:6px}
+#nav .detail .icon{width:26px;height:26px;flex:0 0 26px}
+#counter{min-width:64px;text-align:center}
+#nav .quiet{border:0;margin-left:-5px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:6px;font-weight:bold}
+.btn svg{width:30px;height:30px;flex:0 0 30px}
+#s1 figure{left:68px;top:186px;width:1050px;height:780px}
+#s1 .opening{position:absolute;left:1143px;right:88px;top:217px;bottom:148px;display:flex;flex-direction:column;justify-content:center;gap:47px}
+#s1 .opening .lead{font-family:var(--title);font-size:92px;letter-spacing:-3px;line-height:1.1;margin:0 0 5px;color:var(--blue)}
+#s1 .opening .lead span{font-size:123px;letter-spacing:-6px}
+#s1 .opening .intro{font-size:var(--base);line-height:1.21}
+#s1 .opening p{max-width:650px}
+#s2,#s3{--subhead-y:226px;--diagram-left:94px}
+#s2{--diagram-width:1060px}
+#s3{--diagram-width:1154px}
+.diagram-heading{position:absolute;left:var(--diagram-left);top:var(--subhead-y);width:var(--diagram-width);text-align:center;font-size:var(--sub);font-weight:700;line-height:1.08;letter-spacing:-1.1px}
+.diagram-heading::before,.diagram-heading::after{content:"";position:absolute;top:calc(100% + 16px);left:50%;transform:translate(-50%,-50%);background:var(--ink);width:100%;height:2px}
+.diagram-heading::after{width:19%;height:8px;background:var(--blue)}
+#s2 .side,#s3 .side{top:194px;bottom:116px;padding-top:calc(var(--subhead-y) - 194px);padding-bottom:31px;justify-content:space-between;gap:0}
+#s2 h1{font-size:66px;letter-spacing:-2.25px}
+#s2 figure{left:var(--diagram-left);top:225px;width:var(--diagram-width);height:727px}
+#s2 .side{width:692px;padding-right:87px;padding-left:63px}
+#s2 .control{gap:13px}
+.control input{display:block;width:100%;accent-color:var(--blue);margin:9px 0;cursor:ew-resize;height:21px;touch-action:none}
+.control label{font-size:var(--base);font-weight:bold}
+.control .out{font-size:var(--sub);font-weight:700;white-space:nowrap}
+.rangeline{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#reset,#resetExtra{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+#s2 #scenarioNote{min-height:82px;line-height:1.2}
+#s2 .sliderrow{display:flex;gap:12px;align-items:center}
+#s2 .sliderrow input{flex:1}
+#s2 .sliderrow output{display:block;min-width:135px;text-align:right}
+#s3 figure{left:var(--diagram-left);top:225px;width:var(--diagram-width);height:740px}
+#s3 .side{width:607px;padding-left:59px;padding-right:70px}
+#s3 .side h2{letter-spacing:-1.1px}
+#s4 figure{left:81px;top:212px;width:1142px;height:745px}
+#s4 .side{width:614px;top:215px;bottom:130px;gap:48px;padding-right:76px}
+#s4 .side .value{font-family:var(--title);font-size:144px;letter-spacing:-8px;line-height:.92;color:var(--blue)}
+#s5 h1{font-size:66px;letter-spacing:-2.35px}
+#s5 figure{left:68px;top:209px;width:1125px;height:740px}
+#s5 .copyline{position:absolute;left:1230px;top:228px;bottom:133px;right:87px;display:flex;flex-direction:column;justify-content:center;gap:42px}
+#s5 .copyline .huge{font-family:var(--title);letter-spacing:-8px;font-size:160px;line-height:.95;color:var(--blue)}
+#s5 .copyline .try{align-self:flex-start;font-size:30px;gap:12px;padding:13px 21px;border-radius:33px;border:2px solid #94b4ba;text-decoration:none}
+#s5 .copyline .try .icon{flex:0 0 29px}
+#sources{position:absolute;inset:0;z-index:12;background:var(--paper);display:none;padding:74px var(--margin)}
+#sources.open{display:block}
+#sources h2{font-family:var(--title);font-size:73px;font-weight:400;letter-spacing:-2px;line-height:1.1}
+.close{position:absolute;top:68px;right:91px;font-weight:600;display:flex;gap:10px;align-items:center;border:1.8px solid #9cb2b7;border-radius:44px;padding:12px 22px;font-size:30px}
+.close .icon{height:33px;width:33px;flex:0 0 33px}
+.more{display:grid;grid-template-columns:1.25fr 1fr;gap:100px;margin-top:63px}
+.more>div{display:flex;flex-direction:column;gap:34px;min-width:0}
+.more h3{font-size:40px;letter-spacing:-.6px;line-height:1.12;margin-bottom:10px}
+.more p{font-size:31px;line-height:1.28;text-wrap:pretty}
+.more .refs{background:var(--ice);padding:45px 49px;border-radius:43px;align-self:start}
+.more .refs a{font-size:30px;line-height:1.25;text-decoration-thickness:1.7px}
+.more .refs a:after{content:' ↗';font-size:24px;display:inline-block;margin-left:5px}
+.more .refs .entry{display:flex;flex-direction:column;gap:9px;margin-top:8px}
+.more .refs p{font-size:30px}
+.more .mark-links a{font-size:25px;white-space:nowrap}
+.more .row{display:flex;justify-content:space-between;gap:15px}
+.more .readout{font-size:66px;line-height:1;letter-spacing:-2px}
+.more .control{display:grid;gap:12px}
+#announcer{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%)}
+@keyframes appear{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes section{0%{opacity:0}100%{opacity:1}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes unfold{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes grow{from{transform:scaleY(.04);opacity:0}to{transform:scaleY(1);opacity:1}}
+@keyframes reveal{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.active h1{animation:section .28s ease-out backwards}
+.active .pop{animation:appear .55s var(--ease) var(--d,.17s) backwards}
+.active .wedge{animation:section .2s ease-out var(--d,0s) backwards}
+.active .pen{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .86s var(--ease) var(--d,.12s) backwards}
+.active .column{transform-box:fill-box;transform-origin:center bottom;animation:grow .72s var(--ease) var(--d,.1s) backwards}
+.active .streams{animation:reveal .99s var(--ease) .07s backwards}
+.active .expand{transform-box:fill-box;transform-origin:left center;animation:unfold .7s var(--ease) .22s backwards}
+.still *,.still *::after,.still *::before{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Keep the 16:9 artwork intact. Let touch controls and source notes stay at reading size. */
+@media screen {
+  #stage{position:fixed;top:calc(50% - var(--lift,0px))}
+  .compact #nav,.compact #sources.open{
+    inset:auto;left:50%;transform-origin:0 0;
+    width:100vw;max-width:100vw;box-sizing:border-box;
+  }
+  .compact #nav{
+    top:100%;width:min(94vw,430px);height:46px;gap:4px;
+    transform:scale(var(--natural)) translate(-50%,8px);
+    color:white;justify-content:space-between;font-size:16px;
+  }
+  .compact #nav[inert]{visibility:hidden}
+  .compact #nav .key,.compact #nav .detail{
+    flex-shrink:0;height:44px;min-width:44px;margin:0;
+    display:flex;justify-content:center;align-items:center;
+  }
+  .compact #nav .key{width:44px;border-color:#88a7ac}
+  .compact #nav .detail{margin-right:auto;gap:6px;font-size:16px;white-space:nowrap}
+  .compact #nav .icon{stroke:currentColor;flex:0 0 22px;width:22px;height:22px}
+  .compact #nav .detail .icon{width:18px;height:18px;flex-basis:18px}
+  .compact #nav .key:hover:enabled{background:#244754}
+  .compact #nav .key:disabled{opacity:.45}
+  .compact #counter{min-width:40px}
+  .compact #nav .quiet{margin-left:0}
+  .compact:not(.has-fullscreen) #full{display:none}
+  .compact #sources.open{
+    top:50%;transform:scale(var(--natural)) translate(-50%,calc(-50% + var(--lift,0px)));
+    height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;
+    padding:0 20px max(26px,env(safe-area-inset-bottom));
+  }
+  .compact #sources h2{font-size:34px;letter-spacing:-1px;padding-top:18px;padding-right:0}
+  .compact .close{position:static;font-size:16px;margin-top:16px;min-height:44px;padding:6px 13px}
+  .compact .close .icon{width:22px;height:22px;flex-basis:22px}
+  .compact .more{grid-template-columns:minmax(0,1fr);gap:22px;margin:24px auto 0;max-width:670px}
+  .compact .more>div{gap:18px}
+  .compact .more h3{font-size:21px;margin-bottom:6px}
+  .compact .more p,.compact .more .refs a,.compact .more .refs p,.compact .more .control,
+  .compact .more .control label,.compact .more .row{font-size:17px;line-height:1.4}
+  .compact .more .refs{padding:20px;border-radius:22px}
+  .compact .more .refs a{overflow-wrap:anywhere}
+  .compact .more .refs a:after{font-size:16px}
+  .compact .more .control input{height:35px;margin:0;min-width:0}
+  .compact .more .control{grid-template-columns:minmax(0,1fr)}
+  .compact .more .control .row{flex-wrap:wrap}
+  .compact .more .control .rangeline{flex-wrap:wrap}
+  .compact .more .control #resetExtra{font-size:16px}
+}
+@media screen and (max-width:370px){.compact #nav .detail .icon{display:none}.compact #nav .detail{font-size:15px}}
+@media screen and (max-width:310px){.compact #nav .quiet{display:none}}
+@page{size:1920px 1080px;margin:0}
+@media print{
+html,body{background:#fff;width:1920px;height:auto;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#stage{position:static;width:1920px;height:auto;transform:none!important}
+.slide,.slide.active{display:block;position:relative;width:1920px;height:1080px;break-after:page;overflow:hidden}
+#s5{break-after:auto}
+#sources,#nav,#announcer,.try,#reset{display:none!important}
+*{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="The token market" aria-roledescription="slideshow">
+<section class="slide" id="s1" role="group" aria-roledescription="slide" aria-label="1 of 5">
+<h1>Proprietary models lead, but <strong>their share may be flat</strong></h1>
+<figure id="wheel"></figure>
+<div class="opening">
+<div class="pop">
+<div class="lead"><span data-v="worldQ"></span> quadrillion</div>
+<p class="intro">AI inference tokens a day worldwide, in Throughput’s estimate for 17 December 2026.</p>
+</div>
+<div class="copy pop" style="--d:.29s"><h2><i data-icon="scale"></i>A clear majority</h2>
+<p>Throughput’s range for proprietary models is <b data-v="band"></b>. The trend depends on how much AI China used a year ago.</p></div>
+<div class="copy pop" style="--d:.41s"><h2><i data-icon="code"></i>A narrow sample</h2>
+<p>OpenCode sees about <b data-v="ocPct"></b> of global inference. One open-weight model handles two-thirds of that traffic.</p></div>
+</div>
+<div class="foot"><span class="source">Throughput and OpenCode Data, December 2026.</span> Open-weight models make their weights available to download.</div>
+</section>
+<section class="slide" id="s2" role="group" aria-roledescription="slide" aria-label="2 of 5">
+<h1><strong>Proprietary share fell outside China,</strong> but the global trend is unclear</h1>
+<h2 class="diagram-heading">Proprietary models’ share of inference tokens</h2>
+<figure id="slope"></figure>
+<aside class="side pop">
+<div><h2><i data-icon="globe"></i>Why China matters</h2>
+<p>Proprietary models had about <b data-v="cnProp25"></b> of China’s tokens in December 2025. Counting more tokens in China lowers the global starting share.</p></div>
+<div><h2><i data-icon="scope"></i>Two starting points</h2>
+<p>Throughput estimates <b><span data-v="priorCn"></span> trillion</b> tokens a day in China. Figures from China’s CAICT suggest about <b><span data-v="altCn"></span> trillion</b>.</p></div>
+<div class="control">
+<div class="rangeline"><label for="chinaSlider">China in December 2025</label><button id="reset">Reset</button></div>
+<div class="sliderrow"><input id="chinaSlider" type="range" min="100" max="235" step="1"><output for="chinaSlider" class="out" id="chinaRead"></output></div>
+<p id="scenarioNote" aria-live="polite"></p>
+</div>
+</aside>
+<div class="foot"><span class="source">Throughput and CAICT.</span> The dashed line shows the alternative global scenario. Changes are in percentage points.</div>
+</section>
+<section class="slide" id="s3" role="group" aria-roledescription="slide" aria-label="3 of 5">
+<h1>China accounts for <strong>half of estimated AI inference</strong></h1>
+<h2 class="diagram-heading">Daily inference tokens by provider and model type</h2>
+<figure id="flows"></figure>
+<aside class="side pop">
+<div><h2><i data-icon="api"></i>APIs and apps</h2><p>OpenAI’s direct API handles an estimated <b><span data-v="api"></span> trillion</b> tokens a day, about twice ChatGPT’s <b><span data-v="chat"></span> trillion</b>.</p><p>Codex and Microsoft account for the rest.</p></div>
+<div><h2><i data-icon="local"></i>Local hardware</h2><p>The <b><span data-v="opHosts"></span> trillion</b> at open-model hosts includes <b><span data-v="other"></span> trillion</b> from private machines and providers that publish no counts.</p><p>Local usage alone is unknown.</p></div>
+</aside>
+<div class="foot"><span class="source">Throughput, 17 December 2026.</span> T stands for trillion. All provider rows exclude China. Figures round independently.</div>
+</section>
+<section class="slide" id="s4" role="group" aria-roledescription="slide" aria-label="4 of 5">
+<h1>A lab’s compute bill <strong>can’t tell us its token count</strong></h1>
+<figure id="costs"></figure>
+<aside class="side pop">
+<div><div class="value" data-v="internal"></div><p>of Anthropic’s compute bill went to internal work, including <b data-v="own"></b> for running Claude in-house.</p></div>
+<div><h2><i data-icon="chip"></i>Cost per token</h2><p>Training a model and answering a prompt cost different amounts per token.</p><p>Epoch AI puts OpenAI’s customer inference at about half of its 2025 compute bill.</p></div>
+</aside>
+<div class="foot"><span class="source">Situational Awareness LP, figure 29. Epoch AI, November 2026.</span> Estimates for internal Claude use range from <span data-v="staffRange"></span>.</div>
+</section>
+<section class="slide" id="s5" role="group" aria-roledescription="slide" aria-label="5 of 5">
+<h1><strong>Only about <span data-v="ocPct"></span></strong> of global inference tokens flow through OpenCode</h1>
+<figure id="zoom"></figure>
+<div class="copyline">
+<div class="copy pop"><div class="huge" data-v="ocPct"></div><p>OpenCode logged <b><span data-v="ocl"></span> trillion</b> tokens a day against <b><span data-v="wkl"></span> trillion</b> worldwide that week. Over 30 days, its share was <b data-v="monthPct"></b>.</p></div>
+<div class="copy pop" style="--d:.32s"><h2><i data-icon="globe"></i>The global effect</h2><p>A <b><span data-v="shift"></span>-point</b> gain for open models on OpenCode alone would add just <b><span data-v="impact"></span> percentage points</b> worldwide at fixed volumes.</p></div>
+<button id="test" class="btn try pop" style="--d:.44s"><i data-icon="sliders"></i>Test extra lab usage</button>
+</div>
+<div class="foot"><span class="source">OpenCode Data and Throughput, week to 16 Dec 2026.</span> Includes cache reads. Training is out of scope. Lab coverage is partial.</div>
+</section>
+<nav id="nav" aria-label="Presentation controls">
+<button class="detail" id="notes"><i data-icon="book"></i>Sources &amp; maths</button>
+<button id="prev" class="key" aria-label="Previous slide" title="Previous slide (←)"><i data-icon="prev"></i></button>
+<span id="counter">1 / 5</span>
+<button id="next" class="key" aria-label="Next slide" title="Next slide (→)"><i data-icon="next"></i></button>
+<button id="full" class="key quiet" aria-label="Full screen" title="Full screen (F)"><i data-icon="full"></i></button>
+</nav>
+<aside id="sources" role="dialog" aria-modal="true" aria-labelledby="srcTitle" aria-hidden="true"><h2 id="srcTitle"></h2><button id="dismiss" class="close"><i data-icon="close"></i>Back to slide</button><div id="details" class="more"></div></aside>
+</main>
+<div id="announcer" aria-live="polite"></div>
+<script id="figures" type="application/json">{"marks":{"Anthropic":"data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5BbnRocm9waWM8L3RpdGxlPjxwYXRoIGQ9Ik0xMy44MjcgMy41MmgzLjYwM0wyNCAyMGgtMy42MDNsLTYuNTctMTYuNDh6bS03LjI1OCAwaDMuNzY3TDE2LjkwNiAyMGgtMy42NzRsLTEuMzQzLTMuNDYxSDUuMDE3bC0xLjM0NCAzLjQ2SDBMNi41NyAzLjUyMnptNC4xMzIgOS45NTlMOC40NTMgNy42ODcgNi4yMDUgMTMuNDhIMTAuN3oiPjwvcGF0aD48L3N2Zz4=","Google":"data:image/png;base64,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","OpenAI":"data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPg==","China":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iOTAwIiBoZWlnaHQ9IjYwMCI+PHBhdGggZmlsbD0iI0VFMUMyNSIgZD0iTTAgMGg5MDB2NjAwSDAiLz48ZyB0cmFuc2Zvcm09Im1hdHJpeCgzIDAgMCAzIDE1MCAxNTApIj48cGF0aCBpZD0iYSIgZmlsbD0iI0ZGMCIgZD0ibTAtMzAgMTcuNjM0IDU0LjI3LTQ2LjE2Ni0zMy41NGg1Ny4wNjRsLTQ2LjE2NiAzMy41NFoiLz48L2c+PHVzZSB4bGluazpocmVmPSIjYSIgdHJhbnNmb3JtPSJyb3RhdGUoMjMuMDM2IDIuNzg0IDc2Ni4wODIpIi8+PHVzZSB4bGluazpocmVmPSIjYSIgdHJhbnNmb3JtPSJyb3RhdGUoNDUuODcgMzguMjAxIDQ4NS4zOTYpIi8+PHVzZSB4bGluazpocmVmPSIjYSIgdHJhbnNmb3JtPSJyb3RhdGUoNjkuOTQ1IDI5Ljg5MiAzNjIuMzI4KSIvPjx1c2UgeGxpbms6aHJlZj0iI2EiIHRyYW5zZm9ybT0icm90YXRlKDIwLjY2IC01OTAuNjYgOTU3Ljk1NSkiLz48L3N2Zz4="},"reportedGoogle":200,"asOf":"2026-12-17","updated":"2026-12-17T20:18:08.000Z","week":[{"day":"2026-12-10","models":{"deepseek-v4.1-flash":32.0383,"muse-ember-1.1":5.8281,"subq-savant-1.4":4.3024,"hy4-flash":1.264,"iceman":0.484,"mimo-v2.6-flash":0.4987,"glm-5.3-flash":0.5316,"muse-spark-1.3-contributor":0.5663,"glm-5.3":0.2567,"Other":2.4368},"total":48.2069,"world":1690.24},{"day":"2026-12-11","models":{"deepseek-v4.1-flash":29.8973,"muse-ember-1.1":6.939,"subq-savant-1.4":4.1058,"hy4-flash":1.2482,"iceman":0.4526,"mimo-v2.6-flash":0.4719,"glm-5.3-flash":0.4774,"muse-spark-1.3-contributor":0.4965,"glm-5.3":0.2343,"Other":2.2336},"total":46.5566,"world":1697.68},{"day":"2026-12-12","models":{"deepseek-v4.1-flash":25.6641,"muse-ember-1.1":6.9536,"subq-savant-1.4":4.5182,"hy4-flash":1.1015,"iceman":0.4169,"mimo-v2.6-flash":0.4293,"glm-5.3-flash":0.3785,"muse-spark-1.3-contributor":0.3731,"glm-5.3":0.1818,"Other":1.4918},"total":41.5088,"world":1705.16},{"day":"2026-12-13","models":{"deepseek-v4.1-flash":25.4685,"muse-ember-1.1":7.256,"subq-savant-1.4":5.1509,"hy4-flash":1.0838,"iceman":0.144,"mimo-v2.6-flash":0.4168,"glm-5.3-flash":0.3566,"muse-spark-1.3-contributor":0.4009,"glm-5.3":0.1748,"Other":1.1905},"total":41.6428,"world":1712.68},{"day":"2026-12-14","models":{"deepseek-v4.1-flash":32.9252,"muse-ember-1.1":6.0839,"subq-savant-1.4":5.9562,"hy4-flash":1.4726,"iceman":0.54,"mimo-v2.6-flash":0.4895,"glm-5.3-flash":0.5389,"muse-spark-1.3-contributor":0.4334,"glm-5.3":0.2698,"Other":1.5891},"total":50.2986,"world":1720.24},{"day":"2026-12-15","models":{"deepseek-v4.1-flash":37.3434,"muse-ember-1.1":7.3011,"subq-savant-1.4":5.7693,"hy4-flash":1.4686,"iceman":0.6718,"mimo-v2.6-flash":0.4651,"glm-5.3-flash":0.4742,"muse-spark-1.3-contributor":0.4239,"glm-5.3":0.2359,"Other":1.4128},"total":55.5661,"world":1727.84},{"day":"2026-12-16","models":{"deepseek-v4.1-flash":38.615,"muse-ember-1.1":3.9879,"subq-savant-1.4":5.9247,"hy4-flash":1.4216,"iceman":0.6433,"mimo-v2.6-flash":0.4501,"glm-5.3-flash":0.4103,"muse-spark-1.3-contributor":0.2746,"glm-5.3":0.2018,"Other":1.8963},"total":53.8256,"world":1735.47}],"priorDays":[{"day":"2026-11-17","total":41.2086,"world":1529.05},{"day":"2026-11-18","total":41.5368,"world":1535.68},{"day":"2026-11-19","total":40.7723,"world":1542.34},{"day":"2026-11-20","total":38.4094,"world":1549.03},{"day":"2026-11-21","total":35.451,"world":1555.75},{"day":"2026-11-22","total":35.9511,"world":1562.52},{"day":"2026-11-23","total":43.6893,"world":1569.31},{"day":"2026-11-24","total":43.2906,"world":1576.14},{"day":"2026-11-25","total":43.2765,"world":1583.0},{"day":"2026-11-26","total":44.8408,"world":1589.9},{"day":"2026-11-27","total":43.273,"world":1596.83},{"day":"2026-11-28","total":39.4164,"world":1603.8},{"day":"2026-11-29","total":39.3947,"world":1610.81},{"day":"2026-11-30","total":43.4207,"world":1617.85},{"day":"2026-12-01","total":39.6492,"world":1624.92},{"day":"2026-12-02","total":39.4832,"world":1632.03},{"day":"2026-12-03","total":38.4033,"world":1639.18},{"day":"2026-12-04","total":37.038,"world":1646.36},{"day":"2026-12-05","total":33.3313,"world":1653.58},{"day":"2026-12-06","total":34.1192,"world":1660.84},{"day":"2026-12-07","total":43.6469,"world":1668.13},{"day":"2026-12-08","total":44.6399,"world":1675.46},{"day":"2026-12-09","total":46.4,"world":1682.83}],"now":{"date":"2026-12-17","total":1743.148,"outside_china":868.248,"disclosed":1233.6,"backcast_pct":0,"by_group":{"china":874.9,"google":200.5,"openai":115.589,"anthropic":341.0,"open_hosts":178.16,"other_closed":33},"open":466.58,"closed":1276.568,"share_pct":26.8,"open_outside":182.66,"open_china":283.92,"doubao_share_pct":46},"then":{"date":"2025-12-01","total":351.256,"outside_china":116.466,"disclosed":303.436,"backcast_pct":3,"by_group":{"china":234.79,"google":53.703,"openai":28.92,"anthropic":13.934,"open_hosts":16.926,"other_closed":2.983},"open":128.393,"closed":222.863,"share_pct":36.6,"open_outside":18.056,"open_china":110.337,"doubao_share_pct":21},"globalRange":{"low":1485,"central":1743,"high":2295,"p50":1830},"openRange":{"low":16.2,"central":26.8,"high":36.6},"core":1130,"restOpen":0.6,"chinaJune":500,"illustrativeMultiple":4,"api":53.4,"chat":27.0,"msft":17.2,"codex":18.0,"mixed":[31.3,73.4,163],"anthropic":[1910,420,961],"staffRange":[5,27],"openaiFY25":[8300,8000],"menlo":[11,19],"router":[31,78],"sampleChange":10,"hypothesis":2.7,"urls":{"artAnthropic":"https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/anthropic.svg","artGoogle":"https://www.gstatic.com/images/branding/product/2x/googleg_96dp.png","artOpenAI":"https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/openai.svg","artChina":"https://flagcdn.com/cn.svg","open":"https://www.throughputindex.com/open/","world":"https://www.throughputindex.com/","raw":"https://www.throughputindex.com/data.json","method":"https://www.throughputindex.com/methodology/","caict":"https://www.caict.ac.cn/kxyj/qwfb/ztbg/202610/P020261023366841562136.pdf#page=3","caictWeb":"https://aihub.caict.ac.cn/docs/eXrETtfM9RAa","doubao":"https://www.scmp.com/tech/tech-trends/article/3336895/bytedance-ai-model-usage-grows-over-tenfold-amid-increased-chinese-enterprise-adoption","menlo":"https://menlovc.com/wp-content/uploads/2026/11/menlo_ventures_enterprise_ai_report-2026-110326.pdf#page=9","router":"https://openrouter.ai/state-of-ai/2026","oc":"https://opencode.ai/data/","press":"https://opencode.ai/press","ds":"https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash","salp":"https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalwareness-lpletter-5-q32026.pdf#page=49","epoch":"https://epoch.ai/data-insights/anthropic-openai-compute-spend-growth","sec":"https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm"}}</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const D=JSON.parse($('#figures').textContent);
+const C={brown:'#483313',blue:'#153D4A',teal:'#4CA3B2',ink:'#080808',pale:'#e0f1f5',paper:'#fffffe',line:'#c8d7d8',grey:'#d9e3e4'};
+const sum=x=>x.reduce((a,b)=>a+b,0), fix=(x,k=1)=>Number(x).toFixed(k), int=x=>Math.round(x).toLocaleString('en-AU'), pct=(x,k=1)=>fix(100*x,k)+'%';
+const oDay=sum(D.week.map(x=>x.total))/D.week.length;
+const wDay=sum(D.week.map(x=>x.world))/D.week.length;
+const month=[...D.priorDays,...D.week], mShare=sum(month.map(x=>x.total))/sum(month.map(x=>x.world));
+const ratio=oDay/wDay, inOC=sum(D.week.map(x=>x.models['deepseek-v4.1-flash']))/(D.week.length*oDay);
+const n=D.now,t=D.then, pThen=t.closed/t.total,pNow=n.closed/n.total,sp=D.anthropic.map(x=>x/sum(D.anthropic));
+const cnInit=D.chinaJune/D.illustrativeMultiple;
+const exThen=1-t.open_outside/t.outside_china, exNow=1-n.open_outside/n.outside_china;
+const alt=cn=>1-(t.open+(cn-t.by_group.china)*D.restOpen)/(t.outside_china+cn);
+const V={opHosts:int(n.by_group.open_hosts),worldQ:fix(n.total/1000,2),band:Math.round(100-D.openRange.high)+'% to '+Math.round(100-D.openRange.low)+'%',ocPct:pct(ratio),
+cnProp25:pct(1-t.open_china/t.by_group.china,0),altCn:int(cnInit),priorCn:int(t.by_group.china),growth:fix((pNow-pThen)*100),cnJune:D.chinaJune,restOpen:pct(D.restOpen,0),api:int(D.api),chat:int(D.chat),other:int(D.mixed[1]),
+internal:pct(sp[0]+sp[1],0),own:pct(sp[1],0),staffRange:D.staffRange[0]+'% to '+D.staffRange[1]+'%',outsideOpenCode:pct(1-ratio),monthPct:pct(mShare),ocl:fix(oDay),wkl:int(wDay),shift:D.sampleChange,impact:fix(ratio*D.sampleChange,2)};
+$$('[data-v]').forEach(el=>{el.textContent=V[el.dataset.v]});
+const icons={
+ scale:'<path d="M3 17a9 9 0 1 1 18 0M12 15l5-6M5 14h1m12 0h1M7.3 8.7l.75 1M12 6.7V8"/><circle cx="12" cy="15" r="1.5"/>',
+ code:'<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>',
+ chart:'<path d="M3 3v17h18M6.5 15l4.4-4.4 3.6 2.7L21 6.5M16 6.5h5v5"/>',
+ scope:'<circle cx="10.3" cy="10.3" r="7.3"/><path d="M15.6 15.6 22 22M6.6 10.3H14"/>',
+ api:'<rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.1M10 5.5h.1M9.5 11.5l-3 3 3 3M14.5 11.5l3 3-3 3"/>',
+ local:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10M2 13.5h20"/>',
+ chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".6"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6.3q8 3.7 16 0M4 17.7q8-3.7 16 0"/>',
+ sliders:'<path d="M3 7h8m5 0h5M3 17h4m5 0h9"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/>',
+ book:'<path d="M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15"/>',
+ prev:'<path d="m14 5-7 7 7 7"/>',next:'<path d="m10 5 7 7-7 7"/>',
+ full:'<path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>'};
+$$('[data-icon]').forEach(el=>{el.outerHTML='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+icons[el.dataset.icon]+'</svg>'});
+const attr=o=>Object.entries(o).map(([k,v])=>k+'="'+v+'"').join(' ');
+const tag=(name,props,inner='')=>'<'+name+' '+attr(props)+'>'+inner+'</'+name+'>';
+const g=(props,inside)=>tag('g',props,inside);
+const txt=(x,y,s,cls='',anchor='start',style='',extra={})=>tag('text',{x,y,class:cls,'text-anchor':anchor,style,...extra},s);
+const path=(d,props)=>tag('path',{d,fill:'none',...props});
+const cir=(cx,cy,r,fill,props={})=>tag('circle',{cx,cy,r,fill,...props});
+const rect=(x,y,width,height,fill,props={})=>tag('rect',{x,y,width,height,fill,...props});
+function fig(sel,w,h,label,body){const f=$(sel);f.setAttribute('aria-label',label);f.setAttribute('role','img');f.innerHTML=tag('svg',{viewBox:'0 0 '+w+' '+h,width:w,height:h,'aria-hidden':'true'},body)}
+const point=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)].map(x=>+x.toFixed(2));
+function sector(cx,cy,inner,outer,from,to){
+ const p=point(cx,cy,outer,from),q=point(cx,cy,outer,to),u=point(cx,cy,inner,to),v=point(cx,cy,inner,from),l=to-from>180?1:0;
+ return 'M'+p+' A'+outer+','+outer+' 0 '+l+' 1 '+q+' L'+u+' A'+inner+','+inner+' 0 '+l+' 0 '+v+'Z'
+}
+
+
+// One ring of 100 equal angular steps. Keep the partial sector at the modelled boundary.
+function wheel(){
+ let a='',cx=450,cy=390,lo=239,hi=357,theta=(1-pNow)*360-90;
+ for(let j=0;j<100;j++){
+    const from=-90+j*3.6, to=from+3.6;
+    let piece='';
+    for(const [start,end,c] of [[from,Math.min(to,theta),C.teal],[Math.max(from,theta),to,C.brown]]){
+      if(end<=start)continue;
+      for(let k=0;k<6;k++){
+         const r0=lo+k*20;
+         piece+=path(sector(cx,cy,r0,r0+17.7,start+.17,end-.17),{fill:c});
+      }
+    }
+    a+=g({class:'wedge',style:'--d:'+fix(j*.008,3)+'s'},piece)
+ }
+ const sc='font-size:167px;fill:'+C.brown+';letter-spacing:-9px';
+ a+=g({class:'pop',style:'--d:.26s'},txt(cx-3,cy+23,pct(pNow,0),'big','middle',sc)+txt(cx,cy+93,'Proprietary','heading','middle'));
+ const p=point(cx,cy,hi+5,-50);
+ a+=g({class:'pop',style:'--d:.45s'},path('M'+p+' l41,-36 H765',{stroke:C.teal,'stroke-width':3})+
+    txt(783,101,pct(1-pNow,0),'big','start','font-size:80px;fill:'+C.blue+';letter-spacing:-4px')+txt(784,150,'Open-weight','', 'start','font-weight:bold'));
+ fig('#wheel',1050,780,'Estimated global inference. '+pct(pNow,0)+' proprietary and '+pct(1-pNow,0)+' open-weight.',a);
+}
+wheel();
+// The slider changes only the global 2025 scenario. The non-China series stays fixed.
+let firstPlot=true;
+function slope(val){
+ const cn=Number(val),pAlt=alt(cn),start=302,end=826,mid=(start+end)/2;
+ const y=p=>Math.round(669-(p*100-60)*18.4);
+ const yt=y(pThen),yn=y(pNow),ya=y(pAlt),ytOut=y(exThen),ynOut=y(exNow),diff=(pNow-pAlt)*100;
+ const a=firstPlot?'pen':'',intro=firstPlot?'pop':'';
+ let chart='';
+ chart+=txt(start,118,'Dec 2025','','middle','font-weight:bold')+txt(end,118,'Dec 2026','','middle','font-weight:bold');
+ for(const x of [start,end]){
+  chart+=path('M'+x+',153 V673',{stroke:C.line,'stroke-width':2});
+  for(let k=60;k<=86;k+=2)chart+=path('M'+(x-6)+','+y(k/100)+' h12',{stroke:C.line,'stroke-width':2});
+ }
+ function segment(from,to,c,w,delay){
+    return path('M'+start+','+from+' L'+end+','+to,{stroke:c,'stroke-width':w,'stroke-linecap':'round',class:a,style:'--d:'+delay+'s',pathLength:1});
+ }
+ chart+=segment(ytOut,ynOut,C.blue,12,.04)+segment(yt,yn,C.brown,8,.16);
+ chart+=g({class:firstPlot?'streams':''},path('M'+start+','+ya+' L'+end+','+yn,{stroke:C.brown,'stroke-width':5.5,'stroke-dasharray':'13 13','stroke-linecap':'round'}));
+ const spread=Math.max(0,(132-yt+ya)/2),labA=ya-spread,labT=yt+spread;
+ if(spread>0)for(const [val,label] of [[ya,labA],[yt,labT]]){
+    chart+=path('M'+(start-9)+','+val+' L'+(start-32)+','+label+' h-12',{stroke:C.brown,'stroke-width':2.5});
+ }
+ chart+=cir(start,ytOut,15,C.blue)+cir(start,yt,13,C.brown)+cir(start,ya,12,C.paper,{stroke:C.brown,'stroke-width':5});
+ chart+=g({class:intro,style:'--d:.55s'},cir(end,ynOut,16,C.blue)+cir(end,yn,18,C.paper,{stroke:C.brown,'stroke-width':6})+cir(end,yn,7,C.brown));
+ function endpoint(x,dy,v,caption,c,right=false){
+    const align=right?'start':'end';
+    return txt(x,dy+1,pct(v),'big',align,'font-size:73px;letter-spacing:-3px;fill:'+c)+txt(x,dy+46,caption,'',align,'font-weight:700');
+ }
+ chart+=endpoint(247,ytOut,exThen,'Outside China',C.blue)+endpoint(247,labA,pAlt,'Global scenario',C.brown)+endpoint(247,labT,pThen,'Global estimate',C.brown);
+ chart+=g({class:intro,style:'--d:.51s'},endpoint(867,ynOut-8,exNow,'Outside China',C.blue,true)+endpoint(867,yn+9,pNow,'Worldwide',C.brown,true));
+ function delta(h,change,c,offset){
+    const label=(Math.abs(change)<.05?'0.0':(change>0?'+':'−')+fix(Math.abs(change)))+' pts';
+    return txt(mid,h+offset,label,'n','middle','fill:'+c+';paint-order:stroke;stroke:'+C.paper+';stroke-width:12px;stroke-linejoin:round');
+ }
+ chart+=g({class:intro,style:'--d:.36s'},delta((ytOut+ynOut)/2,(exNow-exThen)*100,C.blue,-33)+delta((yt+yn)/2,(pNow-pThen)*100,C.brown,72)+delta((ya+yn)/2,diff,C.brown,-32));
+ fig('#slope',1060,727,'Estimated proprietary share of inference tokens, December 2025 to December 2026. Outside China it fell from '+pct(exThen)+' to '+pct(exNow)+'. Worldwide, Throughput estimates a rise from '+pct(pThen)+' to '+pct(pNow)+'. The illustrative scenario starts at '+pct(pAlt)+' and ends at '+pct(pNow)+'.',chart);
+ $('#chinaRead').textContent=cn+'T/day';
+ const what=Math.abs(diff)<.05?'stays flat':(diff>0?'rises':'falls')+' by '+fix(Math.abs(diff))+(fix(Math.abs(diff))==='1.0'?' point':' points');
+ $('#scenarioNote').innerHTML='In this scenario, global proprietary share <b>'+what+'</b>.';
+ $('#chinaSlider').setAttribute('aria-valuetext',cn+' trillion tokens per day');
+}
+function resetChina(){$('#chinaSlider').value=cnInit;slope(cnInit)}
+resetChina();
+$('#chinaSlider').addEventListener('input',e=>{firstPlot=false;slope(e.target.value)});
+$('#reset').addEventListener('click',()=>{firstPlot=false;resetChina()});
+// Height is proportional to tokens in both sets of nodes. Non-China groups exclude China.
+function flows(){
+ const z=n.by_group,mixedOpen=n.open_outside-z.open_hosts;
+ const groups=[
+   ['Anthropic',z.anthropic,0],['Google',z.google,0],['OpenAI',z.openai,0],['Other providers',z.other_closed,mixedOpen],
+   ['China',z.china,n.open_china],['Open-model hosts',z.open_hosts,z.open_hosts]
+ ];
+ const left=461,right=887,top=106,scale=467/n.total,gap=31;
+ let sy=top,dest=[top+45,top+45+n.closed*scale+60],ribbons='',terminals='',labels='';
+ const flow=(u,v,h,k,strokeWidth=0)=>{
+   const x=left+14,w=right-x;
+   return path('M'+x+','+u+' c'+w*.46+',0 '+w*.54+','+(v-u)+' '+w+','+(v-u)+' v'+h+' c-'+w*.46+',0 -'+w*.54+','+(u-v)+' -'+w+','+(u-v)+'Z',
+    {fill:k,stroke:C.paper,'stroke-width':strokeWidth});
+ };
+ for(const [i,[name,total,op]] of groups.entries()){
+  const h=total*scale,m=sy+h/2;
+  const font=i===4?'font-weight:700':'';
+  const display=int(i===1?D.reportedGoogle:total)+'T';
+  const mark=D.marks[name];
+  if(mark){
+    const w=name==='China'?51:name==='Anthropic'?50:46,h=name==='China'?34:w;
+    labels+=tag('image',{x:26-w/2,y:m-h/2,width:w,height:h,href:mark,'aria-label':name+' '+(name==='China'?'flag':'logo'),preserveAspectRatio:'xMidYMid meet'});
+  }
+  labels+=txt(69,m+11,name,'','start',font)+txt(left-23,m+11,display,'','end','font-weight:700');
+  let yy=sy;
+  for(const [kind,part] of [total-op,op].entries()){
+   if(part<.001)continue;
+   const dh=part*scale;
+   const base=kind?C.teal:C.brown,fill=kind?(i===4?'#76b9c5':'#a4d5da'):(['#a39279','#c6b9a5','#d7cdbc','#e1dbd0','#806e54'][i]);
+   let band=flow(yy,dest[kind],dh,fill,kind===1&&i===3?0:1.6);
+   if(i===3&&kind===1)ribbons=band+ribbons;else ribbons+=band;
+   terminals+=rect(left,yy,15,dh,base);
+   yy+=dh;dest[kind]+=dh;
+  }
+  sy+=h+gap;
+ }
+ let u=top+45;
+ for(const [name,val,col,pretty] of [['Proprietary',n.closed,C.brown,int(n.closed)+'T'],['Open-weight',n.open,C.teal,int(n.open)+'T']]){
+    let ht=val*scale;
+    terminals+=rect(right-1,u,16,ht,col);
+    labels+=txt(right+41,u+ht/2+2,pretty,'big','start','letter-spacing:-3px;font-size:74px;fill:'+(col===C.teal?C.blue:col))+
+      txt(right+42,u+ht/2+49,name,'','start','font-weight:700');
+    u+=ht+60;
+ }
+ const content=g({class:'streams'},ribbons+terminals)+g({class:'pop',style:'--d:.20s'},labels);
+ fig('#flows',1154,740,'Global daily inference by provider, in trillions. '+groups.map((x,i)=>x[0]+' '+int(i===1?D.reportedGoogle:x[1])).join(', ')+'. T stands for trillion.',content);
+}
+flows();
+
+
+// Contiguous columns represent one percent each. The bracket spans just the two internal uses.
+function costs(){
+ const left=26,width=1084,step=width/100,top=276,h=246;
+ const ends=[0,Math.round(100*sp[0]),Math.round(100*(sp[0]+sp[1])),100],shades=[C.blue,'#568194','#c3d7dc'];
+ let a=txt(left,46,'Anthropic’s estimated compute spending in Q3 2026','heading');
+ const boundary=left+step*ends[2];
+ a+=g({class:'pop'},txt((left+boundary)/2,184,'Internal work','','middle','font-weight:bold')+
+  path('M'+left+',245 v-31 H'+(boundary-4)+' v31 M'+(boundary+6)+',245 v-31 H'+(left+width-4)+' v31',{stroke:C.blue,'stroke-width':3})+
+  txt((boundary+left+width)/2,184,'External use','','middle','font-weight:bold'));
+ for(let i=0;i<100;i++){
+    let cat=i<ends[1]?0:(i<ends[2]?1:2);
+    const start=left+step*i,edge=[ends[1],ends[2]].includes(i);
+    a+=rect(start+(edge?3:0),top,step-2.3-(edge?3:0),h,shades[cat],{class:'column',style:'--d:'+fix(.0043*i,3)+'s',rx:1.8});
+ }
+ const labs=[['Training and experiments'],['In-house','Claude use'],['Serving','customers']];
+ for(let i=0;i<3;i++){
+  const x=left+step*(ends[i]+ends[i+1])/2;
+  a+=g({class:'pop',style:'--d:'+fix(.21+.10*i,2)+'s'},txt(x,623,pct(sp[i],0),'big','middle','font-size:91px;letter-spacing:-4.5px;fill:'+C.blue)+labs[i].map((s,k)=>txt(x,676+38*k,s,'','middle','font-weight:700')).join(''));
+ }
+ fig('#costs',1142,745,'Anthropic compute spending estimates. '+labs.map((l,i)=>l.join(' ')+' '+pct(sp[i],0)).join(', ')+'.',a);
+}
+costs();
+// Each of the 100 dots is one percentage point. A partial circle is filled by area.
+function zoom(){
+ const cx=834,cy=348,r=224,ri=154,dx=49,dy=49,unit=18.5;
+ const x0=41,y0=114,xx=x0+9*dx,yy=y0+5*dy;
+ let dots='',band='',disc='',a='';
+ const selected=ratio*100;
+ const target=Math.min(1,Math.max(0,selected-Math.floor(selected)));
+ let low=-1,high=1;
+ for(let it=0;it<32;it++){
+   const z=(low+high)/2,area=(Math.acos(-z)+z*Math.sqrt(1-z*z))/Math.PI;
+   if(area<target)low=z;else high=z;
+ }
+ const first=5-Math.floor(selected/2);
+ for(let i=0;i<100;i++){
+  const col=i%10,row=Math.floor(i/10),x=x0+col*dx,y=y0+row*dy,part=col===9?row-first:-1;
+  let item=cir(x,y,unit,(part>=0&&part<Math.floor(selected))?C.blue:'#cddcdf');
+  if(part===Math.floor(selected)&&target>.0001){
+   const id='oc-share';
+   item+=tag('defs',{},tag('clipPath',{id},rect(x-unit-1,y-unit,2*unit+2,unit*(1+(low+high)/2),C.blue)))+
+    cir(x,y,unit,C.blue,{'clip-path':'url(#'+id+')'});
+  }
+  dots+=g({class:'wedge',style:'--d:'+fix(.006*col+.012*row,3)+'s'},item);
+ }
+ // The enlargement spans the highlighted group, keeping neighbouring dots outside the lens.
+ const bandEdge=(y,side)=>{
+   const d=Math.hypot(cx-xx,cy-y),bearing=Math.atan2(cy-y,cx-xx);
+   const a=(bearing+side*Math.acos((unit-r)/d))*180/Math.PI;
+   return [point(xx,y,unit,a),point(cx,cy,r,a)];
+ };
+ const [p,u]=bandEdge(yy-dy,-1),[q,v]=bandEdge(yy+dy,1);
+ band=path('M'+p+' L'+u+' L'+v+' L'+q+'Z',{fill:'#e3f1f3',class:'expand'});
+ disc=cir(cx,cy,r+4,C.paper);
+ const st=-90,end=st+360*inOC;
+ for(let i=0;i<100;i++){
+   const start=st+3.6*i,fin=start+3.6;
+   for(const [from,to,col] of [[start,Math.min(end,fin),C.teal],[Math.max(end,start),fin,'#cbdadd']]){
+      if(to-from<=.22)continue;
+      disc+=path(sector(cx,cy,ri,r,from+.24,to-.24),{fill:col,class:'wedge',style:'--d:'+fix(.34+.006*i,3)+'s'});
+   }
+ }
+ disc+=g({class:'pop',style:'--d:.51s'},txt(cx-1,cy+4,pct(inOC,0),'big','middle','font-size:117px;letter-spacing:-6px;fill:'+C.blue)+
+  txt(cx,cy+58,'DeepSeek','','middle','font-weight:bold')+txt(cx,cy+96,'V4.1 Flash','','middle','font-weight:bold'));
+ a+=g({transform:'translate(0 -25)'},band+dots+disc);
+ a+=txt(264,615,'Global inference','heading','middle')+txt(264,668,V.outsideOpenCode+' outside OpenCode','','middle');
+ a+=txt(cx,615,'Inside OpenCode','heading','middle')+txt(cx,668,'One open-weight model','','middle');
+ fig('#zoom',1125,740,'OpenCode represents '+V.ocPct+' of global inference. DeepSeek V4.1 Flash alone is '+pct(inOC)+' of OpenCode reported volume.',a);
+}
+zoom();
+
+
+const para=(h,p)=>'<div><h3>'+h+'</h3><p>'+p+'</p></div>';
+const link=(v,w)=>'<a href="'+D.urls[v]+'" target="_blank" rel="noopener noreferrer">'+w+'</a>';
+const refs=(h,list,note='')=>'<div class="refs"><div><h3>'+h+'</h3><div class="entry">'+list.map(i=>link(...i)).join('</div><div class="entry" style="margin-top:20px">')+'</div></div>'+(note?'<p>'+note+'</p>':'')+'</div>';
+function sourceData(i){
+ const raw=['raw','Throughput · downloadable data'],model=['open','Throughput · open and closed models'],world=['world','Throughput · global inference'],met=['method','Throughput · estimation method'],oc=['oc','OpenCode Data · Top Models and methodology'];
+ const txtData=[
+ ['How much of the market is proprietary?',
+  para('What counts as proprietary','Throughput classifies models by whether users can download their weights. A company can charge for hosting an open-weight model. OpenCode itself can run either kind.')+
+  para('How large is the market?','On 17 December 2026, Throughput estimated '+int(n.total)+' trillion inference tokens a day. Of those, about '+int(n.closed)+' trillion ran on proprietary models and '+int(n.open)+' trillion on open weights. The components round independently. The worldwide range is '+fix(D.globalRange.low/1000,2)+' to '+fix(D.globalRange.high/1000,2)+' quadrillion per day.')+
+  para('Other samples tell a different story','Menlo estimates that open models rose from '+D.menlo[0]+'% to '+D.menlo[1]+'% of enterprise API tokens between September 2025 and September 2026. On OpenRouter, open weights rose from '+D.router[0]+'% to '+D.router[1]+'% between the weeks of 1 December 2025 and 23 November 2026, excluding stealth models.'),
+  refs('Sources',[model,world,['menlo','Menlo Ventures · 2026 report, pp. 9–10'],['router','OpenRouter · State of AI 2026, section IV'],oc],'The global split comes from one model. The other samples cover different customers and workloads. The OpenCode comparison uses 10–16 December, the final seven complete UTC days. OpenCode Data updated on 17 December at 20:18 UTC.')],
+ ['Why the worldwide trend is uncertain',
+  para('Outside China','Throughput’s figures put proprietary models at '+pct(exThen)+' of inference tokens on 1 December 2025 and '+pct(exNow)+' on 17 December 2026, a fall of '+fix((exThen-exNow)*100)+' percentage points. We subtract open-weight tokens from all tokens outside China and divide by the same regional total.')+
+  para('Why test the starting point?','Throughput scales up older Chinese figures by 2.86, giving '+fix(t.by_group.china,1)+' trillion tokens a day in December 2025. The China Academy of Information and Communications Technology (CAICT) estimates '+D.chinaJune+' trillion a day in June 2026, nearly four times the December figure. Dividing by four gives a rough alternative of '+cnInit+' trillion a day.')+
+  para('What stays fixed','Keep Doubao and the rest of the world unchanged. For every trillion removed from China, remove '+V.restOpen+' from open models and the balance from proprietary models. At '+cnInit+' trillion, the world starts at '+pct(alt(cnInit))+' and ends at '+pct(pNow)+'. Neither estimate changes the decline outside China.'),
+  refs('Sources',[model,raw,['caict','CAICT · October 2026 report, PDF p. 3'],['caictWeb','CAICT · summary in Chinese'],['doubao','South China Morning Post · Doubao, Dec 2025']],'Throughput’s global estimate rises from '+pct(pThen)+' to '+pct(pNow)+'. The dashed line tests a different estimate for China in December 2025. CAICT gives approximate monthly growth figures. Throughput uses a point estimate for 1 December. The comparison tests how much the starting assumption matters.')],
+ ['What the global estimate includes',
+  para('Count a request once','The model groups all tokens processed in China together. Elsewhere, it assigns proprietary use to the model maker and open models to the host. The chart divides each provider’s traffic by model type. T means trillion.')+
+  para('Where OpenAI’s tokens go','Daily estimates in trillions are '+D.api+' for the direct API, '+D.chat+' for ChatGPT, '+D.codex+' for Codex via ChatGPT sign-in and '+D.msft+' for Microsoft. They add to about '+int(n.by_group.openai)+'. The API includes calls from third-party apps. Adding app traffic again would count the same work twice.')+
+  para('What remains hard to see','The '+V.other+' trillion estimate combines self-hosting with other commercial hosts outside China. Throughput assumes 70% of the combined volume of Fireworks, Together and DeepInfra. The range for the combined group is '+fix(D.mixed[0])+' to '+int(D.mixed[2])+' trillion a day. There is no separate count for personal computers.'),
+  refs('Sources',[world,model,met,raw],'These are estimates for 17 December 2026. Throughput does not separate API and app traffic globally. Coverage of internal lab use is incomplete.</p><p class="mark-links"><b>Logos and flag</b><br>'+['Anthropic','Google','OpenAI','China'].map(name=>link('art'+name,name)).join(' &nbsp; '))],
+ ['How the lab estimates work',
+  para('Anthropic’s compute and infrastructure bill','Situational Awareness LP estimates monthly spending in Q3 2026 at $'+fix(sum(D.anthropic)/1000,2)+' billion. Of that, $'+fix(D.anthropic[0]/1000,2)+' billion went to training and experiments, $'+D.anthropic[1]+' million to internal Claude use and $'+D.anthropic[2]+' million to serving customers.')+
+  para('OpenAI’s categories differ','Epoch AI cites estimated 2025 spending of $'+fix(D.openaiFY25[0]/1000)+' billion on R&D compute and $'+fix(D.openaiFY25[1]/1000)+' billion on inference. The two labs cover different periods and use different categories. These estimates do not establish an 80% internal share at both labs.')+
+  para('Why there is no multiplier','Pretraining and reinforcement learning involve work beyond answering user requests. Generating a new token, reading cached text and updating a model’s weights each require different amounts of compute. A dollar split cannot recover a token count.'),
+  refs('Sources',[['salp','Situational Awareness LP · Letter 5, figure 29'],['sec','Anthropic · Form S-1/A, internal Claude usage'],['epoch','Epoch AI · compute spending, 18 November 2026']],'The internal split is an analyst estimate. Anthropic reports the value of its internal Claude use at list prices. Its public filing does not give a comparable total of internal tokens.')],
+ ['How much does OpenCode see?',
+  para('One week on both sides','For 10–16 December 2026 UTC, OpenCode reports '+fix(oDay*7)+' trillion tokens across inputs, outputs, reasoning and cached reads. Throughput estimates '+int(wDay*7)+' trillion worldwide. Dividing gives '+pct(ratio,2)+'. For 17 November to 16 December, the same calculation gives '+pct(mShare,2)+'.')+
+  para('What that comparison misses','Providers count cache reads differently. OpenCode gives no guarantee that the dashboard covers every provider or offline session. Throughput models some self-hosting, but its public figures do not cover all internal lab inference. Training is outside this comparison.')+
+  para('How much one model explains','DeepSeek V4.1 Flash accounted for '+pct(inOC)+' of reported OpenCode tokens, or roughly '+pct(inOC*ratio,2)+' of world inference through this one pairing. The global share effect uses '+pct(ratio,2)+' × '+V.shift+' percentage points, holding all other traffic constant.'),
+  '<div class="refs"><div class="control"><h3>Illustrative extra inference</h3><p>Hold OpenCode fixed and add only previously uncounted tokens to the world total.</p><div class="rangeline"><label for="extra">Extra tokens per day</label><button id="resetExtra">Reset</button></div><input type="range" id="extra" min="0" max="500" step="1" value="0"><div class="row"><b id="extraVal"></b><b id="newPct" aria-live="polite"></b></div><p>About <b>'+int(oDay/(D.hypothesis/100)-wDay)+' trillion</b> more per day would bring the share to '+D.hypothesis+'%. That volume is hypothetical.</p></div><div><h3>Sources</h3><div class="entry">'+link('oc','OpenCode Data · 17 Dec 2026, 20:18 UTC')+link('raw','Throughput · daily global estimates')+link('ds','DeepSeek · V4.1 Flash weights')+'</div></div></div>']
+ ];
+ return txtData[i]
+}
+const slides=$$('.slide'), total=slides.length, url=new URL(location.href);
+let idx=-1,backTo=$('#notes'),noteOpen=false;
+const still=url.searchParams.has('still');
+if(still)document.documentElement.classList.add('still');
+function resize(){
+ const root=document.documentElement, w=root.clientWidth, h=root.clientHeight;
+ const compact=w<=1000 || (matchMedia('(pointer:coarse)').matches && h<580);
+ // Use the existing letterbox space first, reserving room only on short displays.
+ const dock=compact?Math.max(0,Math.min(62,124-(h-w*9/16))):0;
+ const scale=Math.min(w/1920,(h-dock)/1080);
+ root.classList.toggle('compact',compact);
+ root.classList.toggle('has-fullscreen',!!document.fullscreenEnabled);
+ root.style.setProperty('--scale',scale);
+ root.style.setProperty('--natural',1/scale);
+ root.style.setProperty('--lift',dock/2+'px');
+}
+['resize','orientationchange','pageshow'].forEach(k=>window.addEventListener(k,resize));
+document.addEventListener('fullscreenchange',resize);resize();
+function dismiss(){
+ if(!noteOpen)return;
+ noteOpen=false;$('#sources').classList.remove('open');$('#sources').setAttribute('aria-hidden','true');
+ $('#nav').inert=false;slides[idx].inert=false;backTo.focus({preventScroll:true});
+}
+function detail(focusScenario=false){
+ backTo=focusScenario?$('#test'):$('#notes');
+ const [h,left,right]=sourceData(idx);
+ $('#srcTitle').textContent=h;$('#details').innerHTML='<div>'+left+'</div>'+right;
+ $('#sources').classList.add('open');$('#sources').scrollTop=0;$('#sources').setAttribute('aria-hidden','false');noteOpen=true;
+ $('#nav').inert=true;slides[idx].inert=true;
+ if(idx===4){
+   function extra(){const v=+$('#extra').value;$('#extraVal').textContent='+'+int(v)+' trillion';$('#newPct').textContent=pct(oDay/(wDay+v),2)+' on OpenCode'}
+   $('#extra').oninput=extra;$('#resetExtra').onclick=()=>{$('#extra').value=0;extra()};extra();
+ }
+ (focusScenario?$('#extra'):$('#dismiss')).focus({preventScroll:true});
+}
+function go(num,record=true){
+ if(noteOpen)dismiss();const j=Math.max(0,Math.min(total-1,num));
+ if(idx===j)return;
+ slides.forEach((s,i)=>{s.classList.toggle('active',i===j);s.setAttribute('aria-hidden',i===j?'false':'true');s.inert=i!==j});
+ idx=j;$('#counter').textContent=(j+1)+' / '+total;$('#prev').disabled=j===0;$('#next').disabled=j===total-1;
+ $('#announcer').textContent='Slide '+(j+1)+' of '+total+'. '+slides[j].querySelector('h1').innerText;
+ if(record){try{history.replaceState(null,'','#'+(j+1))}catch(e){location.hash=(j+1)}}
+}
+function hash(){go((parseInt(location.hash.slice(1),10)||1)-1,false)}
+window.addEventListener('hashchange',hash);hash();
+$('#prev').onclick=()=>go(idx-1);$('#next').onclick=()=>go(idx+1);
+$('#notes').onclick=()=>detail();$('#test').onclick=()=>detail(true);$('#dismiss').onclick=dismiss;
+function full(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})}
+$('#full').onclick=full;
+window.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'&&noteOpen){e.preventDefault();dismiss();return}
+ if(noteOpen){
+   if(e.key==='Tab'){const els=$$('#sources button,#sources [href],#sources input');if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0].focus()}}
+   return;
+ }
+ if(e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();return}
+ const key=e.key;
+ if(key===' '&&e.target.tagName==='BUTTON')return;
+ if(['ArrowRight','PageDown',' ','ArrowDown'].includes(key)){e.preventDefault();go(idx+1)}
+ else if(['ArrowLeft','PageUp','ArrowUp'].includes(key)){e.preventDefault();go(idx-1)}
+ else if(key==='Home')go(0);else if(key==='End')go(total-1);else if(/^[1-5]$/.test(key))go(+key-1);
+ else if(key.toLowerCase()==='f')full();else if(key.toLowerCase()==='s')detail()
+});
+let touch=null;
+window.addEventListener('touchstart',e=>{touch=((window.visualViewport?.scale??1)<=1.01&&e.touches.length===1&&!e.target.closest('input,button,a')&&!noteOpen)?e.changedTouches[0]:null},{passive:true});
+window.addEventListener('touchend',e=>{if(!touch||noteOpen||(window.visualViewport?.scale??1)>1.01)return;let end=e.changedTouches[0],x=end.clientX-touch.clientX,y=end.clientY-touch.clientY;if(Math.abs(x)>34&&Math.abs(x)>1.5*Math.abs(y))go(idx+(x<0?1:-1));touch=null},{passive:true});
+let saved;
+window.addEventListener('beforeprint',()=>{saved=$('#chinaSlider').value;firstPlot=false;resetChina()});
+window.addEventListener('afterprint',()=>{if(saved){$('#chinaSlider').value=saved;slope(saved)}});
+</script>
+</body>
+</html>
