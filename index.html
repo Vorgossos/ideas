@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ideas by Vorgossos</title>
+  <meta name="description" content="A personal collection of essays, visualisations and experiments for the web.">
+  <link rel="canonical" href="https://vorgossos.github.io/ideas/">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ideas by Vorgossos">
+  <meta property="og:description" content="A personal collection of essays, visualisations and experiments for the web.">
+  <meta property="og:url" content="https://vorgossos.github.io/ideas/">
+  <meta property="og:image" content="https://vorgossos.github.io/ideas/assets/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ideas, with a vermilion drawing made from a sweep of fine lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ideas by Vorgossos">
+  <meta name="twitter:description" content="A personal collection of essays, visualisations and experiments for the web.">
+  <meta name="twitter:image" content="https://vorgossos.github.io/ideas/assets/preview.png">
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="signature" href="./"><img src="./assets/mark.svg" alt="" width="29" height="29">Vorgossos</a>
+    <a class="source" href="https://github.com/Vorgossos/ideas">GitHub
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
+    </a>
+  </header>
+  <main>
+    <div class="cover">
+      <div>
+        <h1>Ideas<span>.</span></h1>
+        <p>A collection of essays, visualisations and experiments for the web.</p>
+      </div>
+      <figure>
+        <svg id="drawing" viewBox="-250 -200 500 400" aria-hidden="true"></svg>
+        <button id="redraw" type="button" hidden>
+          <svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true">
+            <path d="M15 8a6.1 6.1 0 1 0-.65 4M15 3v5h-5"/>
+          </svg>
+          Redraw
+        </button>
+      </figure>
+    </div>
+    <section aria-labelledby="catalogue">
+      <div class="heading">
+        <h2 id="catalogue">Catalogue</h2>
+        <p id="status" role="status"></p>
+      </div>
+      <noscript>Enable JavaScript to see the <a href="./catalogue.json">catalogue</a>.</noscript>
+      <ul id="entries"></ul>
+    </section>
+  </main>
+</body>
+</html>
