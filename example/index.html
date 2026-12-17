@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stillwater</title>
+  <meta name="description" content="Move through a day on a mountain lake. Drag the sky to follow the sun, or press play to watch the stars come out.">
+  <link rel="canonical" href="https://vorgossos.github.io/ideas/example/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stillwater">
+  <meta property="og:description" content="Move through a day on a mountain lake. Drag the sky to follow the sun, or press play to watch the stars come out.">
+  <meta property="og:url" content="https://vorgossos.github.io/ideas/example/">
+  <meta property="og:image" content="https://vorgossos.github.io/ideas/example/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A golden sun above blue mountain ridges and their reflection in a still lake.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stillwater">
+  <meta name="twitter:description" content="Move through a day on a mountain lake. Drag the sky to follow the sun, or press play to watch the stars come out.">
+  <meta name="twitter:image" content="https://vorgossos.github.io/ideas/example/preview.png">
+  <meta name="twitter:image:alt" content="A golden sun above blue mountain ridges and their reflection in a still lake.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/svg+xml" href="./assets/sun.svg">
+  <link rel="stylesheet" href="./assets/lake.css">
+  <script src="./assets/lake.js" defer></script>
+</head>
+<body>
+  <main>
+    <canvas role="img" aria-label="An illustrated mountain lake. The sun, moon and stars move as the hour changes."></canvas>
+    <div class="grain"></div>
+    <header>
+      <h1>Stillwater</h1>
+      <p>Drag the sky to change the light.</p>
+    </header>
+    <div class="controls">
+      <output for="time" aria-live="off">17:00</output>
+      <input id="time" type="range" aria-label="Time of day" min="0" max="1439" value="1020">
+      <button type="button" aria-label="Play through the day" title="Play through the day">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 4 20 12 7 20Z" />
+          <path d="M6 5H10V19H6ZM14 5H18V19H14Z" />
+        </svg>
+      </button>
+    </div>
+    <noscript>Enable JavaScript to draw the lake.</noscript>
+  </main>
+</body>
+</html>
