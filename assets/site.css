@@ -93,7 +93,7 @@ h3 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.03em; }
 }
 @media (prefers-reduced-motion: no-preference) {
   a, button, .signature img, button svg, a svg { transition: color .2s, transform .35s; }
-  .signature:hover img { transform: rotate(60deg); }
+  .signature:hover img { transform: translateY(-2px) rotate(-10deg); }
   button:hover svg { transform: rotate(70deg); }
   a:hover svg { transform: translate(2px, -2px); }
 }

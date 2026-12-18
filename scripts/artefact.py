@@ -157,7 +157,7 @@ class Document(HTMLParser):
             f'<meta name="twitter:image:alt" content="{title}">',
         ])
         if not self.icon:
-            tags.append(f'<link rel="icon" href="{BASE}assets/mark.svg">')
+            tags.append(f'<link rel="icon" href="{BASE}assets/mark.svg?v=bulb">')
         metadata = "\n  " + "\n  ".join(tags)
         at = self.head if self.head is not None else self.start
         if self.head is None:

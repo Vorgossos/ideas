@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="-16 -16 32 32">
-  <g stroke="#d14322" stroke-width="3.7">
-    <path id="ray" d="M0-15V15M-15 0H15"/>
-    <use href="#ray" transform="rotate(30)"/>
-    <use href="#ray" transform="rotate(60)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .bulb { fill: #4ca3b2; }
+      .wire { stroke: #153d4a; }
+    }
+  </style>
+  <g class="bulb" fill="#153d4a">
+    <path d="M16 0C9 0 4 5.2 4 11.6 4 18 9.5 19 10 24H22C22.5 19 28 18 28 11.6 28 5.2 23 0 16 0Z"/>
+    <path d="M10 26H22C22 28.7 20.5 30 19 30L18 32H14L13 30C11.5 30 10 28.7 10 26Z"/>
   </g>
+  <path class="wire" fill="none" stroke="#fffffe" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+        d="M16 24V14C16 6 8 7.4 8.5 11.5C9.3 17.3 21 13 22 6.7"/>
 </svg>
